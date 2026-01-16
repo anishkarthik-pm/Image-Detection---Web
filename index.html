@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time browser-based object detection using TensorFlow.js">
+    <meta name="theme-color" content="#1a1a2e">
+
+    <title>Object Detection - Real-time AI</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ObjectDetect">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+    <!-- Loading Indicator -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Initializing AI Model...</p>
+        <div class="progress-bar">
+            <div id="loadingProgress" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>🎯 Object Detection</h1>
+                <p class="subtitle">Real-time AI Detection</p>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Ready</span>
+                </div>
+                <div class="fps-counter" id="fpsCounter">0 FPS</div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="content-grid">
+            <!-- Camera Feed Section -->
+            <section class="camera-section">
+                <div class="video-container">
+                    <video id="videoElement" autoplay playsinline muted></video>
+                    <canvas id="overlayCanvas"></canvas>
+                    <div class="video-overlay-info">
+                        <div class="info-badge" id="resolutionBadge">--</div>
+                        <div class="info-badge" id="inferenceBadge">-- ms</div>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <button id="startBtn" class="btn btn-primary" disabled>
+                        <span class="btn-icon">▶</span>
+                        Start Detection
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">⏸</span>
+                        Stop
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <span class="btn-icon">↺</span>
+                        Reset Counters
+                    </button>
+                    <button id="exportBtn" class="btn btn-secondary">
+                        <span class="btn-icon">⬇</span>
+                        Export CSV
+                    </button>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <aside class="dashboard-section">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Counted</h3>
+                            <p class="stat-value" id="totalCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-content">
+                            <h3>Active Objects</h3>
+                            <p class="stat-value" id="activeCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Object Count Table -->
+                <div class="dashboard-card">
+                    <h3 class="card-title">Live Object Count</h3>
+                    <div class="table-container">
+                        <table class="object-table">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Count</th>
+                                    <th>Avg Conf.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="objectTableBody">
+                                <tr>
+                                    <td colspan="3" class="empty-state">No detections yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Detection History -->
+                <div class="dashboard-card">
+                    <h3 class="card-title">Detection History</h3>
+                    <div id="historyList" class="history-scroll">
+                        <div class="empty-state">Waiting for detections...</div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by TensorFlow.js • Runs fully on-device • No data sent to server</p>
+            <button id="installBtn" class="install-button" style="display: none;">
+                <span class="btn-icon">⬇</span> Install App
+            </button>
+        </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast toast-error" style="display: none;"></div>
+    <div id="successToast" class="toast toast-success" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="/utils.js"></script>
+    <script src="/camera.js"></script>
+    <script src="/tracker.js"></script>
+    <script src="/counter.js"></script>
+    <script src="/label_renderer.js"></script>
+    <script src="/dashboard.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
